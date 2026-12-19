@@ -31,5 +31,8 @@ It downloads `suraes-<version>-<target>.tar.gz` and `SHA256SUMS` from the
 sum, unpacks it into the runner's tool cache, and adds its `bin/` to `PATH`. `suraes`
 links with the system C compiler (`cc`), which GitHub's Ubuntu and macOS runners have.
 
+Intel macOS runners (`macos-15-intel`) need a release newer than 0.6.0: earlier
+x86-64 macOS releases make AArch64 programs there.
+
 Windows runners are not supported: suraes has no Windows release yet (it can build
 Windows programs from Linux or macOS with `--target x86_64-windows`).
