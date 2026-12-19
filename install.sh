@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs a suraes release for this runner into the tool cache and adds it to PATH.
-# Input: VERSION (a version or `latest`), TOKEN (optional, for the GitHub API).
+# Input: VERSION (a version or `latest`).
 set -euo pipefail
 
 repo=ilhamelmujib/suraes
@@ -8,10 +8,10 @@ version=${VERSION:-latest}
 version=${version#v}
 
 if [ "$version" = latest ]; then
-  header="Accept: application/vnd.github+json"
-  if [ -n "${TOKEN:-}" ]; then header="Authorization: Bearer $TOKEN"; fi
-  tag=$(curl -fsSL -H "$header" "https://api.github.com/repos/$repo/releases/latest" |
-    sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n 1)
+  # github.com redirects releases/latest to the latest release's tag page
+  url=$(curl -fsSL --retry 3 -o /dev/null -w '%{url_effective}' "https://github.com/$repo/releases/latest")
+  tag=${url##*/tag/}
+  if [ "$tag" = "$url" ]; then tag=; fi
   if [ -z "$tag" ]; then
     echo "::error::cannot find the latest suraes release" >&2
     exit 1

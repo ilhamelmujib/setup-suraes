@@ -17,7 +17,6 @@ A project made with `suraes new` already has this workflow in `.github/workflows
 | Input | Default | Meaning |
 |---|---|---|
 | `version` | `latest` | The release to install, such as `0.5.0` |
-| `token` | `github.token` | Used to look up the latest release |
 
 ## Outputs
 
