@@ -1,0 +1,29 @@
+name: Set up suraes
+description: Install the suraes compiler from a release and add it to PATH.
+author: ilhamelmujib
+branding:
+  icon: terminal
+  color: yellow
+
+inputs:
+  version:
+    description: The suraes version to install, such as 0.5.0, or `latest`.
+    default: latest
+  token:
+    description: A GitHub token, used to look up the latest release without hitting the rate limit.
+    default: ${{ github.token }}
+
+outputs:
+  version:
+    description: The version that was installed.
+    value: ${{ steps.install.outputs.version }}
+
+runs:
+  using: composite
+  steps:
+    - id: install
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        TOKEN: ${{ inputs.token }}
+      run: '"$GITHUB_ACTION_PATH/install.sh"'
