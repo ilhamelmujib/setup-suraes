@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs a suraes release for this runner into the tool cache and adds it to PATH.
+# Installs a Suraes release for this runner into the tool cache and adds it to PATH.
 # Input: VERSION (a version or `latest`).
 set -euo pipefail
 
@@ -13,7 +13,7 @@ if [ "$version" = latest ]; then
   tag=${url##*/tag/}
   if [ "$tag" = "$url" ]; then tag=; fi
   if [ -z "$tag" ]; then
-    echo "::error::cannot find the latest suraes release" >&2
+    echo "::error::cannot find the latest Suraes release" >&2
     exit 1
   fi
   version=${tag#v}
@@ -22,12 +22,12 @@ fi
 case "$(uname -s)" in
   Linux) os=linux ;;
   Darwin) os=macos ;;
-  *) echo "::error::suraes has no release for $(uname -s); use Linux or macOS runners" >&2; exit 1 ;;
+  *) echo "::error::Suraes has no release for $(uname -s); use Linux or macOS runners" >&2; exit 1 ;;
 esac
 case "$(uname -m)" in
   x86_64 | amd64) arch=x86_64 ;;
   arm64 | aarch64) arch=aarch64 ;;
-  *) echo "::error::suraes has no release for $(uname -m)" >&2; exit 1 ;;
+  *) echo "::error::Suraes has no release for $(uname -m)" >&2; exit 1 ;;
 esac
 
 name="suraes-$version-$arch-$os"

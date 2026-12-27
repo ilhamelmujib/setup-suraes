@@ -1,5 +1,5 @@
-name: Set up suraes
-description: Install the suraes compiler from a release and add it to PATH.
+name: Set up Suraes
+description: Install the Suraes compiler from a release and add it to PATH.
 author: ilhamelmujib
 branding:
   icon: terminal
