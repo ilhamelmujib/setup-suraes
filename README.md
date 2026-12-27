@@ -1,6 +1,6 @@
 # setup-suraes
 
-A GitHub Action that installs the [suraes](https://github.com/ilhamelmujib/suraes)
+A GitHub Action that installs the [Suraes](https://github.com/ilhamelmujib/suraes)
 compiler on a Linux or macOS runner (x86-64 or AArch64) and adds it to `PATH`.
 
 ```yaml
@@ -34,5 +34,5 @@ links with the system C compiler (`cc`), which GitHub's Ubuntu and macOS runners
 Intel macOS runners (`macos-15-intel`) need a release newer than 0.6.0: earlier
 x86-64 macOS releases make AArch64 programs there.
 
-Windows runners are not supported: suraes has no Windows release yet (it can build
+Windows runners are not supported: Suraes has no Windows release yet (it can build
 Windows programs from Linux or macOS with `--target x86_64-windows`).
